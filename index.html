@@ -625,14 +625,20 @@ function closeDetails() {
 }
 
 function contactSeller() {
-    const phone = currentSellerPhone.replace(/\D/g, "");
+  const phone = currentSellerPhone.replace(/\D/g, '');
 
-    if (phone.length !== 10) {
-        alert("Seller WhatsApp number is not available.");
-        return;
-    }
+  if (phone.length !== 10) {
+    alert("Seller WhatsApp number is not available");
+    return;
+  }
 
+  if (window.AppInventor) {
+    window.AppInventor.setWebViewString(
+      "https://wa.me/91" + phone
+    );
+  } else {
     window.location.href = "https://wa.me/91" + phone;
+  }
 }
   
   const CLOUDINARY_CLOUD_NAME = "e4j1yi4k";
