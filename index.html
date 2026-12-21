@@ -923,5 +923,69 @@ function searchLocation(){
   
 </script>
 
+// AUTOMATIC LOCATION FROM MIT APP INVENTOR
+
+let lastReceivedAddress = "";
+
+function checkAutomaticLocation() {
+
+  if (
+    !window.AppInventor ||
+    typeof window.AppInventor.getWebViewString !== "function"
+  ) {
+    return;
+  }
+
+  const address = window.AppInventor
+    .getWebViewString()
+    .trim();
+
+  if (!address || address === lastReceivedAddress) {
+    return;
+  }
+
+  lastReceivedAddress = address;
+
+  console.log("Received Location:", address);
+
+  // Find matching city from your existing locationData
+  let foundCity = null;
+
+  for (const [state, cities] of Object.entries(locationData)) {
+
+    for (const city of cities) {
+
+      if (address.toLowerCase().includes(city.toLowerCase())) {
+        foundCity = city + ", " + state;
+        break;
+      }
+
+    }
+
+    if (foundCity) break;
+  }
+
+  if (foundCity) {
+
+    const savedLocation =
+      localStorage.getItem("selectedLocation");
+
+    // Automatically select only when no manual location is saved
+    if (!savedLocation) {
+      chooseLocation(foundCity);
+    }
+
+  } else {
+
+    // Show received address for testing
+    document.getElementById("locationButton").textContent =
+      "📍 " + address + " ⌄";
+
+  }
+}
+
+// Check for new location every second
+setInterval(checkAutomaticLocation, 1000);
+
 </body>
   </html>
