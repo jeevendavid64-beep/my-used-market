@@ -564,9 +564,8 @@ alert("Firebase module loaded successfully!");
   // Anonymous Login Test
   try {
     await signInAnonymously(auth);
-   
     console.log("Firebase Login Success!");
-   alert("Firebase Login Success!");
+    alert("Firebase Login Success!");
     console.log("Firebase SDK Loaded Successfully");
   } catch (error) {
     console.error("Firebase Login Error:", error);
@@ -684,7 +683,7 @@ function renderProducts(selectedLocation) {
 window.renderProducts = renderProducts;
 
 onSnapshot(collection(db, "products"), (snapshot) => {
-alert("Firebase Products Count: " + snapshot.size);
+
   allProducts = [];
 
   snapshot.forEach((doc) => {
@@ -861,9 +860,7 @@ function chooseLocation(place){
   if (window.renderProducts) {
   window.renderProducts(place);
 }
-  if (window.renderProducts) {
-  window.renderProducts(place);
-}
+
  let recent=JSON.parse(localStorage.getItem("recentLocations")||"[]");
  recent=recent.filter(x=>x!==place);
  recent.unshift(place);
