@@ -237,7 +237,13 @@ body{
       placeholder="Search city or area..."
       oninput="searchLocation()"
     >
-
+<button
+  class="location-option"
+  style="width:100%;background:#e5f3f6;border:0;text-align:left;margin-bottom:15px;"
+  onclick="useCurrentLocation()"
+>
+  📍 Use Current Location
+</button>
     <div id="recentSection">
       <div class="location-heading">RECENTLY USED</div>
       <div id="recentLocations"></div>
@@ -920,73 +926,60 @@ function searchLocation(){
  });
 
 }
-  
-</script>
-<script>
-// AUTOMATIC LOCATION FROM MIT APP INVENTOR
+  function useCurrentLocation() {
 
-let lastReceivedAddress = "";
-
-function checkAutomaticLocation() {
-
+  // Check MIT App Inventor
   if (
-    !window.AppInventor ||
-    typeof window.AppInventor.getWebViewString !== "function"
+    window.AppInventor &&
+    typeof window.AppInventor.getWebViewString === "function"
   ) {
-    return;
-  }
 
-  const address = window.AppInventor
-    .getWebViewString()
-    .trim();
+    const address = window.AppInventor
+      .getWebViewString()
+      .trim();
 
-  if (!address || address === lastReceivedAddress) {
-    return;
-  }
-
-  lastReceivedAddress = address;
-
-  console.log("Received Location:", address);
-
-  // Find matching city from your existing locationData
-  let foundCity = null;
-
-  for (const [state, cities] of Object.entries(locationData)) {
-
-    for (const city of cities) {
-
-      if (address.toLowerCase().includes(city.toLowerCase())) {
-        foundCity = city + ", " + state;
-        break;
-      }
-
+    if (!address) {
+      alert("GPS location not received. Please wait.");
+      return;
     }
 
-    if (foundCity) break;
-  }
+    let foundCity = null;
 
-  if (foundCity) {
+    for (const [state, cities] of Object.entries(locationData)) {
 
-    const savedLocation =
-      localStorage.getItem("selectedLocation");
+      for (const city of cities) {
 
-    // Automatically select only when no manual location is saved
-    if (!savedLocation) {
+        if (
+          address.toLowerCase().includes(city.toLowerCase())
+        ) {
+          foundCity = city + ", " + state;
+          break;
+        }
+
+      }
+
+      if (foundCity) break;
+    }
+
+    if (foundCity) {
+
       chooseLocation(foundCity);
+
+      alert("Your location: " + foundCity);
+
+    } else {
+
+      alert("City not found. Please select your city manually.");
+
     }
 
   } else {
 
-    // Show received address for testing
-    document.getElementById("locationButton").textContent =
-      "📍 " + address + " ⌄";
+    alert("Please use the My Used Market Android App for GPS location.");
 
   }
 }
-
-// Check for new location every second
-setInterval(checkAutomaticLocation, 1000);
 </script>
- 
+
 </body>
   </html>
