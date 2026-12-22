@@ -684,7 +684,7 @@ function renderProducts(selectedLocation) {
 window.renderProducts = renderProducts;
 
 onSnapshot(collection(db, "products"), (snapshot) => {
-
+alert("Firebase Products Count: " + snapshot.size);
   allProducts = [];
 
   snapshot.forEach((doc) => {
