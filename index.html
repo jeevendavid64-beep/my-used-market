@@ -564,7 +564,9 @@ alert("Firebase module loaded successfully!");
   // Anonymous Login Test
   try {
     await signInAnonymously(auth);
+   
     console.log("Firebase Login Success!");
+   alert("Firebase Login Success!");
     console.log("Firebase SDK Loaded Successfully");
   } catch (error) {
     console.error("Firebase Login Error:", error);
