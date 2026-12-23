@@ -690,8 +690,7 @@ onSnapshot(collection(db, "products"), (snapshot) => {
     allProducts.push(doc.data());
   });
 
-  const selectedLocation =
-    localStorage.getItem("selectedLocation") || "All India";
+  const selectedLocation = "All India";
 
   renderProducts(selectedLocation);
 
