@@ -853,18 +853,30 @@ function showCities(state){
  });
 }
 
-function chooseLocation(place){
- document.getElementById("locationButton").textContent="📍 "+place+" ⌄";
-  localStorage.setItem("selectedLocation", place);
-  if (window.renderProducts) {
-  window.renderProducts(place);
-}
+function chooseLocation(place) {
 
- let recent=JSON.parse(localStorage.getItem("recentLocations")||"[]");
- recent=recent.filter(x=>x!==place);
- recent.unshift(place);
- localStorage.setItem("recentLocations",JSON.stringify(recent.slice(0,5)));
- closeLocation();
+  document.getElementById("locationButton").textContent =
+    "📍 " + place + " ⌄";
+
+  localStorage.setItem("selectedLocation", place);
+
+  if (window.renderProducts) {
+    window.renderProducts(place);
+  }
+
+  let recent = JSON.parse(
+    localStorage.getItem("recentLocations") || "[]"
+  );
+
+  recent = recent.filter(x => x !== place);
+  recent.unshift(place);
+
+  localStorage.setItem(
+    "recentLocations",
+    JSON.stringify(recent.slice(0, 5))
+  );
+
+  closeLocation();
 }
 
 function showRecent(){
