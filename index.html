@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Used Market</title>
+<title>MART</title>
 
 <style>
 *{box-sizing:border-box}
@@ -212,7 +212,7 @@ body{
 <body>
 
 <div class="top">
- <div class="logo">MY USED MARKET</div>
+ <div class="logo">MART</div>
 <button class="location"
   id="locationButton"
   onclick="openLocation()">
@@ -560,7 +560,7 @@ async function postProduct() {
 
   // Firebase Authentication
   const auth = getAuth(app);
-alert("Firebase module loaded successfully!");
+
   // Anonymous Login Test
   try {
     await signInAnonymously(auth);
@@ -690,8 +690,7 @@ onSnapshot(collection(db, "products"), (snapshot) => {
     allProducts.push(doc.data());
   });
 
-  const selectedLocation = "All India";
-
+      const selectedLocation = "All India";
   renderProducts(selectedLocation);
 
 }, (error) => {
@@ -803,6 +802,29 @@ async function uploadImage(file) {
 window.uploadImage = uploadImage;
 </script>
 <script>
+  
+function setCurrentLocationAddress(address) {
+  if (!address) {
+    alert("Current location not found");
+    return;
+  }
+
+  const currentAddress = address.toLowerCase();
+
+  for (const [state, cities] of Object.entries(locationData)) {
+    for (const city of cities) {
+
+      if (currentAddress.includes(city.toLowerCase())) {
+        chooseLocation(city + ", " + state);
+        alert("Location updated: " + city + ", " + state);
+        return;
+      }
+    }
+  }
+
+  alert("Your city was not found in the location list: " + address);
+}
+
 const locationData = {
  "Tamil Nadu":["Chennai","Tambaram","Chitlapakkam","Sithalapakkam","Arasankalani","Chengalpattu","Kanchipuram","Tiruvallur","Coimbatore","Madurai","Trichy","Salem","Vellore","Tirunelveli"],
  "Kerala":["Thiruvananthapuram","Kochi","Kozhikode","Thrissur","Kollam"],
@@ -853,32 +875,31 @@ function showCities(state){
  });
 }
 
-function chooseLocation(place) {
 
-  document.getElementById("locationButton").textContent =
-    "📍 " + place + " ⌄";
+function closeLocation() {
 
-  localStorage.setItem("selectedLocation", place);
+  const modal = document.getElementById("locationModal");
 
-  if (window.renderProducts) {
-    window.renderProducts(place);
+  if (modal) {
+    modal.style.display = "none";
   }
 
-  let recent = JSON.parse(
-    localStorage.getItem("recentLocations") || "[]"
-  );
-
-  recent = recent.filter(x => x !== place);
-  recent.unshift(place);
-
-  localStorage.setItem(
-    "recentLocations",
-    JSON.stringify(recent.slice(0, 5))
-  );
-
-  closeLocation();
 }
 
+  
+function openLocation() {
+
+  const modal = document.getElementById("locationModal");
+
+  modal.style.display = "block";
+
+  document.getElementById("locationSearch").value = "";
+
+  showStates();
+  showRecent();
+}
+
+  
 function showRecent(){
  const box=document.getElementById("recentLocations");
  box.innerHTML="";
@@ -936,19 +957,25 @@ function searchLocation(){
  });
 
 }
-  function useCurrentLocation() {
+  
+function useCurrentLocation() {
 
   if (!window.AppInventor) {
-    alert("App Inventor connection missing!");
+    alert("App connection missing!");
     return;
   }
 
   const address =
-    window.AppInventor.getWebViewString().trim();
+    window.AppInventor.getWebViewString();
 
-  alert("GPS Address: " + (address || "EMPTY"));
+  if (!address || !address.trim()) {
+    alert("Please wait. Getting GPS location...");
+    return;
+  }
 
+  setCurrentLocationAddress(address.trim());
 }
+
 </script>
 
 </body>
