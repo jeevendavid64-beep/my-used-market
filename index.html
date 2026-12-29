@@ -565,7 +565,7 @@ async function postProduct() {
   try {
     await signInAnonymously(auth);
     console.log("Firebase Login Success!");
-   
+
     console.log("Firebase SDK Loaded Successfully");
   } catch (error) {
     console.error("Firebase Login Error:", error);
@@ -875,29 +875,6 @@ function showCities(state){
  });
 }
 
-
-function closeLocation() {
-
-  const modal = document.getElementById("locationModal");
-
-  if (modal) {
-    modal.style.display = "none";
-  }
-
-}
-
-  
-function openLocation() {
-
-  const modal = document.getElementById("locationModal");
-
-  modal.style.display = "block";
-
-  document.getElementById("locationSearch").value = "";
-
-  showStates();
-  showRecent();
-}
 
   
 function showRecent(){
