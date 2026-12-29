@@ -1,955 +1,625 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MART</title>
-
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#f7f8f9;
- color:#222;
- padding-bottom:85px;
-}
-.top{
- background:#fff;
- padding:15px;
- position:sticky;
- top:0;
- z-index:5;
- box-shadow:0 2px 5px #ddd;
-}
-.logo{
- font-size:25px;
- font-weight:bold;
- color:#176b87;
- margin-bottom:12px;
-}
-.location{
- width:100%;
- padding:12px;
- border:2px solid #176b87;
- border-radius:5px;
- font-size:15px;
-}
-.search{
- width:100%;
- padding:13px;
- margin-top:10px;
- border:2px solid #222;
- border-radius:5px;
- font-size:15px;
-}
-.category{
- display:flex;
- overflow-x:auto;
- gap:20px;
- background:white;
- padding:15px;
-}
-.category div{
- min-width:65px;
- text-align:center;
- font-size:12px;
- cursor:pointer;
-}
-.cat-icon{
- width:48px;
- height:48px;
- border-radius:50%;
- background:#e5f3f6;
- display:grid;
- place-items:center;
- font-size:23px;
- margin:auto auto 6px;
-}
-.banner{
- margin:15px;
- padding:22px;
- background:#d9eff3;
- border-radius:8px;
-}
+body{margin:0;font-family:Arial,sans-serif;background:#f7f8f9;color:#222;padding-bottom:85px}
+.top{background:#fff;padding:14px 15px;position:sticky;top:0;z-index:5;box-shadow:0 2px 5px #ddd}
+.logo{font-size:25px;font-weight:bold;color:#176b87;margin-bottom:10px}
+.location{width:100%;padding:12px;border:1px solid #ddd;border-radius:6px;font-size:16px;background:#fff;text-align:left;color:#222;cursor:pointer}
+.search{width:100%;padding:13px;margin-top:10px;border:2px solid #222;border-radius:7px;font-size:15px}
+.category{display:flex;overflow-x:auto;gap:20px;background:white;padding:15px}
+.category div{min-width:65px;text-align:center;font-size:12px;cursor:pointer}
+.cat-icon{width:48px;height:48px;border-radius:50%;background:#e5f3f6;display:grid;place-items:center;font-size:23px;margin:0 auto 6px}
+.banner{margin:15px;padding:22px;background:#d9eff3;border-radius:8px}
 .banner h2{margin:0 0 8px;color:#176b87}
-.section-title{
- padding:0 15px;
- font-size:19px;
-}
-.products{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:12px;
- padding:12px;
-}
-.card{
- background:white;
- border:1px solid #ddd;
- border-radius:6px;
- overflow:hidden;
- position:relative;
-}
-.card img{
- width:100%;
- height:140px;
- object-fit:cover;
- background:#eee;
-}
+.section-title{padding:0 15px;font-size:19px}
+.products{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
+.card{background:white;border:1px solid #ddd;border-radius:6px;overflow:hidden;position:relative;cursor:pointer}
+.card img{width:100%;height:140px;object-fit:cover;background:#eee}
 .card-content{padding:10px}
-.price{
- font-size:20px;
- font-weight:bold;
- margin:3px 0 8px;
-}
+.price{font-size:20px;font-weight:bold;margin:3px 0 8px}
 .name{font-size:14px;margin:5px 0}
-.place{
- color:#777;
- font-size:12px;
- margin-top:10px;
-}
-.heart{
- position:absolute;
- right:10px;
- top:10px;
- background:white;
- border-radius:50%;
- padding:6px;
- border:none;
- font-size:18px;
-}
-.sell{
- position:fixed;
- bottom:75px;
- right:18px;
- background:#ffffff;
- border:4px solid #176b87;
- border-radius:30px;
- padding:12px 22px;
- font-size:16px;
- font-weight:bold;
- box-shadow:0 3px 8px #aaa;
- z-index:6;
-}
-.nav{
- position:fixed;
- bottom:0;
- width:100%;
- background:white;
- display:flex;
- justify-content:space-around;
- padding:12px 5px;
- box-shadow:0 -2px 6px #ddd;
-}
+.place{color:#777;font-size:12px;margin-top:10px}
+.heart{position:absolute;right:10px;top:10px;background:white;border-radius:50%;padding:6px;border:none;font-size:18px}
+.sell{position:fixed;bottom:75px;right:18px;background:#fff;border:4px solid #176b87;border-radius:30px;padding:12px 22px;font-size:16px;font-weight:bold;box-shadow:0 3px 8px #aaa;z-index:6}
+.nav{position:fixed;bottom:0;width:100%;background:white;display:flex;justify-content:space-around;padding:12px 5px;box-shadow:0 -2px 6px #ddd;z-index:4}
 .nav div{text-align:center;font-size:12px}
 .nav span{display:block;font-size:21px;margin-bottom:4px}
 
-.location{
- width:100%;
- padding:12px;
- border:2px solid #176b87;
- border-radius:5px;
- font-size:16px;
- background:white;
- text-align:left;
- color:#222;
- cursor:pointer;
-}
-
-.location-overlay{
- display:none;
- position:fixed;
- inset:0;
- background:rgba(0,0,0,.55);
- z-index:100;
-}
-
-.location-popup{
- background:white;
- width:100%;
- max-width:500px;
- height:100%;
- margin:auto;
- overflow-y:auto;
- padding:20px;
-}
-
-.location-header{
- display:flex;
- justify-content:space-between;
- align-items:center;
- font-size:20px;
- font-weight:bold;
- margin-bottom:20px;
-}
-
-.location-search{
- width:100%;
- padding:14px;
- border:1px solid #aaa;
- border-radius:6px;
- font-size:16px;
- margin-bottom:15px;
-}
-
-.location-option{
- padding:15px 8px;
- border-bottom:1px solid #eee;
- cursor:pointer;
- font-size:16px;
-}
-
-.location-heading{
- color:#777;
- font-size:13px;
- margin:20px 0 8px;
-}
-
+/* OLX-style location screen */
+.location-overlay{display:none;position:fixed;inset:0;background:#fff;z-index:1000;overflow-y:auto}
+.location-popup{background:#fff;width:100%;min-height:100%;padding:0 18px 30px}
+.location-header{height:76px;display:flex;align-items:center;gap:22px;border-bottom:1px solid #eee;font-size:24px;font-weight:500;position:sticky;top:0;background:#fff;z-index:2}
+.location-close{font-size:34px;font-weight:300;cursor:pointer;line-height:1}
+.location-search-wrap{position:relative;margin:18px 0 14px}
+.location-search{width:100%;padding:17px 15px 17px 48px;border:1px solid #ccc;border-radius:9px;font-size:16px;outline-color:#1684c7}
+.search-icon{position:absolute;left:15px;top:14px;font-size:23px}
+.current-location{padding:10px 0 17px;border-bottom:1px solid #ddd;cursor:pointer;color:#087fc1}
+.current-location strong{font-size:17px}
+.current-location p{margin:8px 0 0 40px;color:#555;font-size:14px}
+.location-heading{color:#888;font-size:13px;margin:25px 0 8px}
+.location-option{padding:17px 3px;border:0;border-bottom:1px solid #f0f0f0;background:#fff;width:100%;text-align:left;font-size:17px;cursor:pointer;color:#171717}
+.location-option:active{background:#f5faff}
+.location-option .arrow{float:right;font-size:22px}
+.location-option.blue{color:#087fc1}
+#recentLocations:empty{display:none}
+#citySection{display:none}
+.location-back{padding:14px 3px;color:#087fc1;cursor:pointer;border-bottom:1px solid #eee}
+#locationStatus{font-size:13px;color:#666;margin:6px 0}
+#sellPage{display:none;background:white;padding:20px;margin:15px;border-radius:10px}
+#sellPage input,#sellPage select,#sellPage textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:5px;font-size:15px}
+#productDetails{display:none;padding:20px;background:white}
+@media(min-width:600px){.location-popup{max-width:600px;margin:auto;border-left:1px solid #eee;border-right:1px solid #eee}.products{grid-template-columns:repeat(3,1fr)}}
 </style>
-  
 </head>
 <body>
 
-<div class="top">
- <div class="logo">MART</div>
-
-  
-  
- <input class="search" id="search"
- placeholder="🔍 Search mobiles, cars, furniture...">
+<div class="top" id="homeTop">
+  <div class="logo">MART</div>
+  <button class="location" id="locationButton" onclick="openLocation()">📍 All India　⌄</button>
+  <input class="search" id="search" placeholder="🔍 Search mobiles, cars, furniture...">
 </div>
+
+<!-- Location selection overlay -->
 <div class="location-overlay" id="locationModal">
   <div class="location-popup">
-
     <div class="location-header">
-      <span>Select Location</span>
-      <span onclick="closeLocation()">✕</span>
+      <span class="location-close" onclick="closeLocation()">×</span>
+      <span>Location</span>
     </div>
 
-    <input
-      class="location-search"
-      id="locationSearch"
-      placeholder="Search city or area..."
-      oninput="searchLocation()"
-    >
-<button
-  class="location-option"
-  style="width:100%;background:#e5f3f6;border:0;text-align:left;margin-bottom:15px;"
-  onclick="useCurrentLocation()"
->
-  📍 Use Current Location
-</button>
+    <div class="location-search-wrap">
+      <span class="search-icon">⌕</span>
+      <input class="location-search" id="locationSearch"
+        placeholder="Search city, area or neighbourhood"
+        oninput="searchLocation()">
+    </div>
+
+    <div class="current-location" onclick="useCurrentLocation()">
+      <strong>◎　Use current location</strong>
+      <p id="currentAddress">Detect your current location</p>
+      <div id="locationStatus"></div>
+    </div>
+
     <div id="recentSection">
       <div class="location-heading">RECENTLY USED</div>
       <div id="recentLocations"></div>
     </div>
 
-    <div class="location-heading">CHOOSE STATE</div>
-    <div id="stateList"></div>
-
-    <div id="citySection" style="display:none">
-      <div class="location-heading">CHOOSE CITY / AREA</div>
-
-      <div class="location-option" onclick="showStates()">
-        ← Back to States
-      </div>
-
-      <div id="cityList"></div>
+    <div id="stateSection">
+      <div class="location-heading">CHOOSE STATE</div>
+      <div id="stateList"></div>
     </div>
 
+    <div id="citySection">
+      <div class="location-heading" id="cityHeading">CHOOSE CITY / AREA</div>
+      <div class="location-back" onclick="showStates()">← Back to States</div>
+      <div id="cityList"></div>
+    </div>
   </div>
 </div>
-<div class="category">
- <div><div class="cat-icon">📱</div>Mobiles</div>
- <div><div class="cat-icon">🚗</div>Cars</div>
- <div><div class="cat-icon">🏍️</div>Bikes</div>
- <div><div class="cat-icon">💻</div>Electronics</div>
- <div><div class="cat-icon">🛋️</div>Furniture</div>
- <div><div class="cat-icon">🏠</div>Others</div>
+
+<div id="homeContent">
+  <div class="category">
+    <div><div class="cat-icon">📱</div>Mobiles</div>
+    <div><div class="cat-icon">🚗</div>Cars</div>
+    <div><div class="cat-icon">🏍️</div>Bikes</div>
+    <div><div class="cat-icon">💻</div>Electronics</div>
+    <div><div class="cat-icon">🛋️</div>Furniture</div>
+    <div><div class="cat-icon">🏠</div>Others</div>
+  </div>
+
+  <div class="banner">
+    <h2>Buy & Sell Used Products</h2>
+    <p>Find great deals near your location!</p>
+  </div>
+
+  <h3 class="section-title">Fresh Recommendations</h3>
+  <div class="products" id="products">
+    <div class="card">
+      <img src="https://placehold.co/400x300?text=Mobile" alt="Mobile">
+      <div class="card-content"><div class="price">₹4,500</div><p class="name">Used Android Mobile</p><p class="place">Chennai · Today</p></div>
+    </div>
+    <div class="card">
+      <img src="https://placehold.co/400x300?text=Bike" alt="Bike">
+      <div class="card-content"><div class="price">₹35,000</div><p class="name">Second Hand Bike</p><p class="place">Tambaram · Today</p></div>
+    </div>
+    <div class="card">
+      <img src="https://placehold.co/400x300?text=Laptop" alt="Laptop">
+      <div class="card-content"><div class="price">₹12,000</div><p class="name">Used Laptop</p><p class="place">Chennai · Yesterday</p></div>
+    </div>
+    <div class="card">
+      <img src="https://placehold.co/400x300?text=Furniture" alt="Furniture">
+      <div class="card-content"><div class="price">₹1,500</div><p class="name">Study Table</p><p class="place">Chitlapakkam · Today</p></div>
+    </div>
+  </div>
 </div>
 
-<div class="banner">
- <h2>Buy & Sell Used Products</h2>
- <p>Find great deals near your location!</p>
-</div>
-
-<h3 class="section-title">Fresh Recommendations</h3>
-
-<div class="products" id="products">
-
- <div class="card">
-  <button class="heart">♡</button>
-  <img src="https://placehold.co/400x300?text=Mobile" alt="Mobile">
-  <div class="card-content">
-   <div class="price">₹4,500</div>
-   <p class="name">Used Android Mobile</p>
-   <p class="place">Chennai · Today</p>
-  </div>
- </div>
-
- <div class="card">
-  <button class="heart">♡</button>
-  <img src="https://placehold.co/400x300?text=Bike" alt="Bike">
-  <div class="card-content">
-   <div class="price">₹35,000</div>
-   <p class="name">Second Hand Bike</p>
-   <p class="place">Tambaram · Today</p>
-  </div>
- </div>
-
- <div class="card">
-  <button class="heart">♡</button>
-  <img src="https://placehold.co/400x300?text=Laptop" alt="Laptop">
-  <div class="card-content">
-   <div class="price">₹12,000</div>
-   <p class="name">Used Laptop</p>
-   <p class="place">Chennai · Yesterday</p>
-  </div>
- </div>
-
- <div class="card">
-  <button class="heart">♡</button>
-  <img src="https://placehold.co/400x300?text=Furniture" alt="Furniture">
-  <div class="card-content">
-   <div class="price">₹1,500</div>
-   <p class="name">Study Table</p>
-   <p class="place">Chitlapakkam · Today</p>
-  </div>
- </div>
-
-</div>
-
-
-
-<button class="sell" onclick="alert('Sell page coming next!')">
- + SELL
-</button>
-
+<button class="sell" onclick="openSell()">+ SELL</button>
 <div class="nav">
- <div><span>🏠</span>Home</div>
- <div><span>♡</span>Favourites</div>
- <div><span>➕</span>Sell</div>
- <div><span>💬</span>Chat</div>
- <div><span>👤</span>Account</div>
+  <div><span>🏠</span>Home</div><div><span>♡</span>Favourites</div>
+  <div onclick="openSell()"><span>➕</span>Sell</div><div><span>💬</span>Chat</div><div><span>👤</span>Account</div>
+</div>
+
+<div id="sellPage">
+  <h2>Sell Your Product</h2>
+  <label>Product Photo</label>
+  <input type="file" id="photo" accept="image/*">
+  <img id="preview" style="width:100%;max-height:200px;object-fit:contain;display:none">
+  <label>Product Name</label><input id="productName" placeholder="Enter product name">
+  <label>Price ₹</label><input id="productPrice" type="number" placeholder="Enter price">
+  <label>Category</label>
+  <select id="productCategory"><option>Mobiles</option><option>Cars</option><option>Bikes</option><option>Electronics</option><option>Furniture</option><option>Others</option></select>
+  <label>Location</label><input id="productLocation" placeholder="Enter your location">
+  <label>Seller WhatsApp Number</label><input id="sellerPhone" type="tel" placeholder="Enter WhatsApp number" maxlength="10">
+  <label>Description</label><textarea id="productDescription" placeholder="Product details"></textarea>
+  <button onclick="postProduct()" style="width:100%;padding:15px;background:#176b87;color:white;border:0;border-radius:6px;font-size:17px">POST PRODUCT</button>
+  <button onclick="closeSell()" style="width:100%;padding:12px;margin-top:10px">Back to Home</button>
+</div>
+
+<div id="productDetails">
+  <button onclick="closeDetails()">← Back</button>
+  <img id="detailImage" style="width:100%;max-height:300px;object-fit:contain">
+  <h2 id="detailName"></h2><h2 id="detailPrice"></h2>
+  <p id="detailCategory"></p><p id="detailLocation"></p><p id="detailDescription"></p>
+  <button onclick="contactSeller()">Contact Seller</button>
 </div>
 
 <script>
-document.getElementById("search").addEventListener("input",function(){
- const value=this.value.toLowerCase();
- document.querySelectorAll(".card").forEach(card=>{
-  card.style.display=card.innerText.toLowerCase().includes(value)?"block":"none";
- });
-});
-</script>
-
-<div id="sellPage" style="
-display:none;
-background:white;
-padding:20px;
-margin:15px;
-border-radius:10px;
-">
-
-<h2>Sell Your Product</h2>
-
-<label>Product Photo</label>
-<input type="file" id="photo" accept="image/*"
-style="display:block;margin:12px 0">
-
-<img id="preview" style="
-width:100%;
-max-height:200px;
-object-fit:contain;
-display:none;
-">
-
-<label>Product Name</label>
-<input id="productName" placeholder="Enter product name"
-style="width:100%;padding:12px;margin:8px 0">
-
-<label>Price ₹</label>
-<input id="productPrice" type="number"
-placeholder="Enter price"
-style="width:100%;padding:12px;margin:8px 0">
-
-<label>Category</label>
-<select id="productCategory"
-style="width:100%;padding:12px;margin:8px 0">
-<option>Mobiles</option>
-<option>Cars</option>
-<option>Bikes</option>
-<option>Electronics</option>
-<option>Furniture</option>
-<option>Others</option>
-</select>
-
-<label>Location</label>
-<input id="productLocation"
-placeholder="Enter your location"
-style="width:100%;padding:12px;margin:8px 0">
-<label>Seller WhatsApp Number</label>
-<input
-  id="sellerPhone"
-  type="tel"
-  placeholder="Enter WhatsApp number"
-  maxlength="10"
-  style="width:100%;padding:12px;margin:8px 0"
->
-<label>Description</label>
-<textarea id="productDescription"
-placeholder="Product details"
-style="width:100%;padding:12px;margin:8px 0"></textarea>
-
-<button onclick="postProduct()" style="
-width:100%;
-padding:15px;
-background:#176b87;
-color:white;
-border:0;
-border-radius:6px;
-font-size:17px;
-">
-POST PRODUCT
-</button>
-
-<button onclick="closeSell()" style="
-width:100%;
-padding:12px;
-margin-top:10px;
-">
-Back to Home
-</button>
-
-</div>
-
-<script>
-function openSell(){
- document.getElementById("sellPage").style.display="block";
- document.getElementById("products").style.display="none";
-}
-
-function closeSell(){
- document.getElementById("sellPage").style.display="none";
- document.getElementById("products").style.display="grid";
-}
-
-document.querySelector(".sell").onclick=openSell;
-
-document.getElementById("photo").onchange=function(){
- const file=this.files[0];
- if(file){
-  const image=document.getElementById("preview");
-  image.src=URL.createObjectURL(file);
-  image.style.display="block";
- }
+/* Location list: states and selected major cities/areas */
+const locationData = {
+"Andaman and Nicobar Islands":["Port Blair"],
+"Andhra Pradesh":["Visakhapatnam","Vijayawada","Guntur","Nellore","Tirupati","Kurnool"],
+"Arunachal Pradesh":["Itanagar","Naharlagun"],
+"Assam":["Guwahati","Silchar","Dibrugarh","Jorhat"],
+"Bihar":["Patna","Gaya","Muzaffarpur","Bhagalpur"],
+"Chandigarh":["Chandigarh"],
+"Chhattisgarh":["Raipur","Bhilai","Bilaspur"],
+"Dadra and Nagar Haveli and Daman and Diu":["Daman","Diu","Silvassa"],
+"Delhi":["New Delhi","Delhi"],
+"Goa":["Panaji","Margao","Vasco da Gama"],
+"Gujarat":["Ahmedabad","Surat","Vadodara","Rajkot","Gandhinagar"],
+"Haryana":["Gurugram","Faridabad","Panipat","Ambala"],
+"Himachal Pradesh":["Shimla","Dharamshala","Solan"],
+"Jammu and Kashmir":["Srinagar","Jammu"],
+"Jharkhand":["Ranchi","Jamshedpur","Dhanbad"],
+"Karnataka":["Bengaluru","Mysuru","Mangaluru","Hubballi","Belagavi"],
+"Kerala":["Thiruvananthapuram","Kochi","Kozhikode","Thrissur","Kollam"],
+"Ladakh":["Leh","Kargil"],
+"Lakshadweep":["Kavaratti"],
+"Madhya Pradesh":["Bhopal","Indore","Gwalior","Jabalpur","Ujjain"],
+"Maharashtra":["Mumbai","Pune","Nagpur","Nashik","Thane","Navi Mumbai","Aurangabad"],
+"Manipur":["Imphal"],
+"Meghalaya":["Shillong","Tura"],
+"Mizoram":["Aizawl"],
+"Nagaland":["Kohima","Dimapur"],
+"Odisha":["Bhubaneswar","Cuttack","Rourkela","Puri"],
+"Puducherry":["Puducherry","Karaikal","Mahe","Yanam"],
+"Punjab":["Ludhiana","Amritsar","Jalandhar","Patiala","Mohali"],
+"Rajasthan":["Jaipur","Jodhpur","Udaipur","Kota","Ajmer"],
+"Sikkim":["Gangtok"],
+"Tamil Nadu":["Chennai","Tambaram","Chitlapakkam","Sithalapakkam","Arasankalani","Mambakkam","Singaperumalkoil","Chengalpattu","Kanchipuram","Tiruvallur","Coimbatore","Madurai","Tiruchirappalli","Salem","Vellore","Tirunelveli"],
+"Telangana":["Hyderabad","Warangal","Nizamabad","Karimnagar"],
+"Tripura":["Agartala"],
+"Uttar Pradesh":["Lucknow","Noida","Ghaziabad","Kanpur","Agra","Varanasi","Prayagraj"],
+"Uttarakhand":["Dehradun","Haridwar","Rishikesh"],
+"West Bengal":["Kolkata","Howrah","Durgapur","Siliguri"]
 };
 
-  
+let selectedLocation = localStorage.getItem("martSelectedLocation") || "All India";
+let allProducts = [];
+let currentSellerPhone = "";
+let currentState = "";
 
-async function postProduct() {
+function updateLocationButton(){
+  document.getElementById("locationButton").textContent = "📍 " + selectedLocation + "　⌄";
+}
+function openLocation(){
+  document.getElementById("locationModal").style.display = "block";
+  document.getElementById("locationSearch").value = "";
+  document.getElementById("locationStatus").textContent = "";
+  document.getElementById("recentSection").style.display = "block";
+  showStates();
+  showRecent();
+  document.getElementById("locationModal").scrollTop = 0;
+}
+function closeLocation(){document.getElementById("locationModal").style.display="none"}
 
-    const name = document.getElementById("productName").value.trim();
-    const price = document.getElementById("productPrice").value.trim();
-    const category = document.getElementById("productCategory").value;
-    const location = document.getElementById("productLocation").value.trim();
-  const sellerPhone = document.getElementById("sellerPhone").value.trim();
-  if (!/^[6-9]\d{9}$/.test(sellerPhone)) {
-    alert("Please enter a valid 10-digit mobile number");
+function showStates(){
+  currentState = "";
+  document.getElementById("citySection").style.display="none";
+  document.getElementById("stateSection").style.display="block";
+  const box = document.getElementById("stateList");
+  box.innerHTML = "";
+  const all = document.createElement("button");
+  all.className = "location-option blue";
+  all.textContent = "All in India";
+  all.onclick = () => chooseLocation("All India");
+  box.appendChild(all);
+
+  Object.keys(locationData).sort().forEach(state=>{
+    const item = document.createElement("button");
+    item.className = "location-option";
+    item.innerHTML = state + '<span class="arrow">›</span>';
+    item.onclick = () => showCities(state);
+    box.appendChild(item);
+  });
+}
+function showCities(state){
+  currentState = state;
+  document.getElementById("stateSection").style.display="none";
+  document.getElementById("citySection").style.display="block";
+  document.getElementById("cityHeading").textContent = "CHOOSE CITY / AREA — " + state;
+  const box = document.getElementById("cityList");
+  box.innerHTML = "";
+  locationData[state].forEach(city=>{
+    const item = document.createElement("button");
+    item.className = "location-option";
+    item.textContent = city;
+    item.onclick = () => chooseLocation(city + ", " + state);
+    box.appendChild(item);
+  });
+}
+function showRecent(){
+  const box = document.getElementById("recentLocations");
+  box.innerHTML = "";
+  let recent = [];
+  try { recent = JSON.parse(localStorage.getItem("martRecentLocations") || "[]"); } catch(e) {}
+  recent.forEach(place=>{
+    const item = document.createElement("button");
+    item.className = "location-option";
+    item.textContent = "◎　" + place;
+    item.onclick = () => chooseLocation(place);
+    box.appendChild(item);
+  });
+}
+function chooseLocation(place){
+  selectedLocation = place;
+  localStorage.setItem("martSelectedLocation", place);
+  if(place !== "All India"){
+    let recent = [];
+    try { recent = JSON.parse(localStorage.getItem("martRecentLocations") || "[]"); } catch(e) {}
+    recent = [place, ...recent.filter(x=>x !== place)].slice(0,5);
+    localStorage.setItem("martRecentLocations", JSON.stringify(recent));
+  }
+  updateLocationButton();
+  closeLocation();
+  renderProducts();
+}
+function searchLocation(){
+  const value = document.getElementById("locationSearch").value.trim().toLowerCase();
+  const recentSection = document.getElementById("recentSection");
+  const stateSection = document.getElementById("stateSection");
+  const citySection = document.getElementById("citySection");
+  if(!value){
+    recentSection.style.display = "block";
+    showStates();
+    showRecent();
     return;
+  }
+  recentSection.style.display = "none";
+  stateSection.style.display = "none";
+  citySection.style.display = "none";
+  const box = document.getElementById("recentLocations");
+  box.innerHTML = "";
+  Object.entries(locationData).forEach(([state,cities])=>{
+    cities.forEach(city=>{
+      const full = city + ", " + state;
+      if(city.toLowerCase().includes(value) || state.toLowerCase().includes(value) || full.toLowerCase().includes(value)){
+        const item = document.createElement("button");
+        item.className = "location-option";
+        item.textContent = "◎　" + full;
+        item.onclick = () => chooseLocation(full);
+        box.appendChild(item);
+      }
+    });
+  });
+  recentSection.style.display = "block";
+  if(!box.children.length) box.innerHTML = '<p style="color:#777;padding:12px 0">No matching city found in the built-in list. Try the city name.</p>';
 }
-    const description = document.getElementById("productDescription").value.trim();
 
-    const photoInput = document.getElementById("photo");
-    const photo = photoInput.files[0] || null;
+/* Current location: App Inventor GPS bridge first, browser GPS as fallback */
+let gpsPollTimer = null;
+let gpsPollCount = 0;
 
-    // Check required fields
-    if (!name || !price || !category || !location || !description) {
-        alert("Please fill all required details");
-        return;
-    }
+function useCurrentLocation(){
+  const status = document.getElementById("locationStatus");
+  const addressLine = document.getElementById("currentAddress");
+  status.textContent = "Requesting GPS from your phone…";
 
-    if (Number(price) <= 0 || !Number.isFinite(Number(price))) {
-        alert("Please enter a valid price");
-        return;
-    }
+  // MIT App Inventor WebViewer bridge:
+  // JavaScript sends GPS_REQUEST; Blocks return the address in WebViewString.
+  if(window.AppInventor &&
+     typeof window.AppInventor.setWebViewString === "function" &&
+     typeof window.AppInventor.getWebViewString === "function"){
 
-    // Check Firebase
-    if (typeof window.saveProductToFirebase !== "function") {
-        alert("Firebase function not found!");
-        return;
-    }
+    if(gpsPollTimer) clearInterval(gpsPollTimer);
+    gpsPollCount = 0;
 
-    try {
-        // Save product in Firebase
-        const saved = await window.saveProductToFirebase(
-            name,
-            price,
-            category,
-            location,
-            description,
-          photo,
-          sellerPhone
-        );
+    // Clear any previous result by placing a fresh request marker.
+    window.AppInventor.setWebViewString("GPS_REQUEST");
+    status.textContent = "Waiting for Android LocationSensor…";
 
-        if (saved !== true) {
-            alert("Product was not saved. Please try again.");
-            return;
+    gpsPollTimer = setInterval(function(){
+      gpsPollCount++;
+      let result = "";
+      try {
+        result = window.AppInventor.getWebViewString() || "";
+      } catch(error) {
+        result = "";
+      }
+
+      result = String(result).trim();
+
+      // App Inventor Blocks should replace GPS_REQUEST with LocationSensor1.CurrentAddress.
+      if(result && result !== "GPS_REQUEST"){
+        clearInterval(gpsPollTimer);
+        gpsPollTimer = null;
+        addressLine.textContent = result;
+        const matched = findLocationFromAddress(result);
+        if(matched){
+          chooseLocation(matched);
+        } else {
+          status.textContent = "GPS address received, but city was not found in the city list. Please search and select your city.";
         }
+        return;
+      }
 
-        
-        document.getElementById("sellPage").style.display = "none";
-        document.getElementById("products").style.display = "grid";
+      if(gpsPollCount >= 30){
+        clearInterval(gpsPollTimer);
+        gpsPollTimer = null;
+        status.textContent = "Android GPS did not return an address. Check the MIT App Inventor LocationSensor blocks and permissions.";
+      }
+    }, 1000);
 
-        // Clear form
-        document.getElementById("productName").value = "";
-        document.getElementById("productPrice").value = "";
-        document.getElementById("productLocation").value = "";
-        document.getElementById("productDescription").value = "";
-        document.getElementById("photo").value = "";
-        document.getElementById("preview").style.display = "none";
+    return;
+  }
 
-        alert("Product added successfully!");
+  // Browser fallback (works only when the page is served from a secure origin
+  // such as HTTPS, or in a browser that permits geolocation).
+  if(!navigator.geolocation){
+    status.textContent = "GPS is not available in this browser. Open the APK with LocationSensor configured, or use HTTPS.";
+    return;
+  }
 
-    } catch (error) {
-        console.error("Post Product Error:", error);
-        alert("Something went wrong: " + error.message);
+  status.textContent = "Getting GPS coordinates…";
+  navigator.geolocation.getCurrentPosition(async function(position){
+    const lat = position.coords.latitude;
+    const lon = position.coords.longitude;
+    status.textContent = "GPS found. Looking up your address…";
+
+    try{
+      const response = await fetch(
+        "https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=" +
+        encodeURIComponent(lat) + "&lon=" + encodeURIComponent(lon)
+      );
+      if(!response.ok) throw new Error("Reverse geocoding request failed");
+      const data = await response.json();
+      const address = data.display_name || "";
+      if(!address) throw new Error("No address returned");
+
+      addressLine.textContent = address;
+      const matched = findLocationFromAddress(address);
+      if(matched){
+        chooseLocation(matched);
+      } else {
+        status.textContent = "GPS address received, but city was not found. Please search and select your city.";
+      }
+    }catch(error){
+      console.error("GPS address lookup error:", error);
+      status.textContent = "GPS coordinates found, but address lookup failed. In APK, configure the App Inventor LocationSensor bridge.";
     }
+  }, function(error){
+    console.error("Browser GPS error:", error);
+    if(error.code === 1){
+      status.textContent = "Location permission denied. Allow location permission for the app.";
+    } else if(error.code === 2){
+      status.textContent = "Phone could not determine location. Turn on GPS and try again.";
+    } else if(error.code === 3){
+      status.textContent = "GPS request timed out. Turn on GPS and try again.";
+    } else {
+      status.textContent = "Unable to get GPS. Please search and select your city.";
+    }
+  }, {enableHighAccuracy:true,timeout:20000,maximumAge:0});
 }
 
+function findLocationFromAddress(address){
+  const text = String(address || "").toLowerCase();
+  // Match more specific localities before larger cities.
+  const aliases = [
+    ["Sithalapakkam","Tamil Nadu",["sithalapakkam","sithalapakkam"]],
+    ["Arasankalani","Tamil Nadu",["arasankalani","arasankalani"]],
+    ["Chitlapakkam","Tamil Nadu",["chitlapakkam","chitlapakkam"]],
+    ["Mambakkam","Tamil Nadu",["mambakkam"]],
+    ["Singaperumalkoil","Tamil Nadu",["singaperumalkoil","singaperumal koil"]],
+    ["Tambaram","Tamil Nadu",["tambaram"]],
+    ["Chennai","Tamil Nadu",["chennai"]],
+    ["Chengalpattu","Tamil Nadu",["chengalpattu"]],
+    ["Kanchipuram","Tamil Nadu",["kanchipuram"]],
+    ["Coimbatore","Tamil Nadu",["coimbatore"]],
+    ["Madurai","Tamil Nadu",["madurai"]],
+    ["Tiruchirappalli","Tamil Nadu",["tiruchirappalli","trichy"]],
+    ["Salem","Tamil Nadu",["salem"]],
+    ["Vellore","Tamil Nadu",["vellore"]],
+    ["Tirunelveli","Tamil Nadu",["tirunelveli"]],
+    ["Kochi","Kerala",["kochi","cochin"]],
+    ["Thiruvananthapuram","Kerala",["thiruvananthapuram","trivandrum"]],
+    ["Kozhikode","Kerala",["kozhikode","calicut"]],
+    ["Bengaluru","Karnataka",["bengaluru","bangalore"]],
+    ["Mysuru","Karnataka",["mysuru","mysore"]],
+    ["Puducherry","Puducherry",["puducherry","pondicherry"]]
+  ];
+  for(const [city,state,words] of aliases){
+    if(words.some(word=>text.includes(word))) return city + ", " + state;
+  }
+  for(const [state,cities] of Object.entries(locationData)){
+    for(const city of cities){
+      if(text.includes(city.toLowerCase())) return city + ", " + state;
+    }
+  }
+  return "";
+}
 
+/* Search products */
+document.getElementById("search").addEventListener("input",function(){
+  const value = this.value.toLowerCase();
+  document.querySelectorAll("#products .card").forEach(card=>{
+    card.style.display = card.innerText.toLowerCase().includes(value) ? "" : "none";
+  });
+});
+function locationMatches(productLocation){
+  if(selectedLocation === "All India") return true;
+  const chosen = selectedLocation.toLowerCase();
+  const product = (productLocation || "").toLowerCase();
+  const city = chosen.split(",")[0].trim();
+  const state = chosen.includes(",") ? chosen.split(",").slice(1).join(",").trim() : chosen;
+  return product.includes(city) || (chosen.includes(",") && product.includes(state));
+}
+
+/* Sell form and product details */
+function openSell(){
+  document.getElementById("homeContent").style.display="none";
+  document.getElementById("homeTop").style.display="none";
+  document.getElementById("sellPage").style.display="block";
+  document.getElementById("productDetails").style.display="none";
+}
+function closeSell(){
+  document.getElementById("sellPage").style.display="none";
+  document.getElementById("homeContent").style.display="block";
+  document.getElementById("homeTop").style.display="block";
+}
+document.getElementById("photo").onchange=function(){
+  const file=this.files[0];
+  if(file){const image=document.getElementById("preview");image.src=URL.createObjectURL(file);image.style.display="block";}
+};
+async function postProduct(){
+  const name=document.getElementById("productName").value.trim();
+  const price=document.getElementById("productPrice").value.trim();
+  const category=document.getElementById("productCategory").value;
+  const location=document.getElementById("productLocation").value.trim();
+  const sellerPhone=document.getElementById("sellerPhone").value.trim();
+  const description=document.getElementById("productDescription").value.trim();
+  const photo=document.getElementById("photo").files[0] || null;
+  if(!name || !price || !location || !description){alert("Please fill all required details");return;}
+  if(!/^[6-9]\d{9}$/.test(sellerPhone)){alert("Please enter a valid 10-digit mobile number");return;}
+  if(Number(price)<=0 || !Number.isFinite(Number(price))){alert("Please enter a valid price");return;}
+  if(typeof window.saveProductToFirebase !== "function"){alert("Firebase function not found. Check internet and Firebase login.");return;}
+  try{
+    const saved=await window.saveProductToFirebase(name,price,category,location,description,photo,sellerPhone);
+    if(saved !== true){alert("Product was not saved. Please try again.");return;}
+    ["productName","productPrice","productLocation","sellerPhone","productDescription","photo"].forEach(id=>document.getElementById(id).value="");
+    document.getElementById("preview").style.display="none";
+    closeSell();alert("Product added successfully!");
+  }catch(error){console.error(error);alert("Product save failed: "+error.message);}
+}
+function showDetails(product){
+  document.getElementById("homeContent").style.display="none";
+  document.getElementById("homeTop").style.display="none";
+  document.getElementById("productDetails").style.display="block";
+  currentSellerPhone=product.sellerPhone || "";
+  document.getElementById("detailImage").src=product.image || product.imageUrl || "https://placehold.co/400x300?text=Product";
+  document.getElementById("detailName").textContent=product.name || "";
+  document.getElementById("detailPrice").textContent="₹"+(product.price || "");
+  document.getElementById("detailCategory").textContent=product.category || "";
+  document.getElementById("detailLocation").textContent=product.location || "";
+  document.getElementById("detailDescription").textContent=product.description || "";
+}
+function closeDetails(){
+  document.getElementById("productDetails").style.display="none";
+  document.getElementById("homeContent").style.display="block";
+  document.getElementById("homeTop").style.display="block";
+}
+function contactSeller(){
+  const phone=currentSellerPhone.replace(/\D/g,"");
+  if(phone.length!==10){alert("Seller WhatsApp number is not available");return;}
+  const url="https://wa.me/91"+phone;
+  if(window.AppInventor && typeof window.AppInventor.setWebViewString==="function") window.AppInventor.setWebViewString(url);
+  else window.open(url,"_blank");
+}
+updateLocationButton();
 </script>
 
 <script type="module">
-  
-  // Firebase SDK Imports
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import { getFirestore,collection,addDoc,serverTimestamp,onSnapshot } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+import { getAuth,signInAnonymously } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
-  import {
-    getFirestore,
-    collection,
-    addDoc,
-    serverTimestamp,
-    onSnapshot
-  } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
-
-  import {
-    getAuth,
-    signInAnonymously
-  } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
-
-  // Your Firebase Configuration
-  const firebaseConfig = {
-    apiKey: "AIzaSyBROgkoOB6GKsnbwEyRcTryqbvTicf8Eu0",
-    authDomain: "my-used-market-a9e36.firebaseapp.com",
-    projectId: "my-used-market-a9e36",
-    storageBucket: "my-used-market-a9e36.firebasestorage.app",
-    messagingSenderId: "855166409177",
-    appId: "1:855166409177:web:0ae3e74c35cdbbb343e1c8"
-  };
-
-  // Initialize Firebase
-  const app = initializeApp(firebaseConfig);
-
-  // Firestore Database
-  const db = getFirestore(app);
-
-  // Firebase Authentication
-  const auth = getAuth(app);
-
-  // Anonymous Login Test
-  try {
-    await signInAnonymously(auth);
-    console.log("Firebase Login Success!");
-
-    console.log("Firebase SDK Loaded Successfully");
-  } catch (error) {
-    console.error("Firebase Login Error:", error);
-  }
-
-  // Make Firebase available for future app functions
-  window.myUsedMarketDB = db;
-  window.myUsedMarketAuth = auth;
-  window.myUsedMarketCollection = collection;
-  window.myUsedMarketAddDoc = addDoc;
-  window.myUsedMarketTimestamp = serverTimestamp;
-
-  
-
-
-window.saveProductToFirebase = async function(
-  name, price, category, location, description, photo, sellerPhone
-) {
-  try {
-    const user = auth.currentUser;
-
-    if (!user) {
-      throw new Error("Please login first");
-    }
-
-    let imageUrl = "";
-
-  if (photo) {
-  imageUrl = await window.uploadImage(photo);
-}
-
-    await addDoc(collection(db, "products"), {
-      name: name,
-      price: Number(price),
-      category: category,
-      location: location,
-      description: description,
-      imageUrl: imageUrl,
-      sellerId: user.uid,
-      sellerPhone: sellerPhone,
-      createdAt: serverTimestamp()
-    });
-
-    return true;
-
-  } catch (error) {
-    console.error("Product Save Error:", error);
-    throw error;
-  }
+const firebaseConfig = {
+  apiKey: "AIzaSyBROgkoOB6GKsnbwEyRcTryqbvTicf8Eu0",
+  authDomain: "my-used-market-a9e36.firebaseapp.com",
+  projectId: "my-used-market-a9e36",
+  storageBucket: "my-used-market-a9e36.firebasestorage.app",
+  messagingSenderId: "855166409177",
+  appId: "1:855166409177:web:0ae3e74c35cdbbb343e1c8"
 };
 
+const app=initializeApp(firebaseConfig);
+const db=getFirestore(app);
+const auth=getAuth(app);
 
+try{await signInAnonymously(auth);console.log("Firebase login success");}
+catch(error){console.error("Firebase login error:",error);}
 
-let allProducts = [];
+window.saveProductToFirebase=async function(name,price,category,location,description,photo,sellerPhone){
+  const user=auth.currentUser;
+  if(!user) throw new Error("Please wait for Firebase login and try again");
+  let imageUrl="";
+  if(photo) imageUrl=await window.uploadImage(photo);
+  await addDoc(collection(db,"products"),{
+    name,price:Number(price),category,location,description,imageUrl,
+    sellerId:user.uid,sellerPhone,createdAt:serverTimestamp()
+  });
+  return true;
+};
 
-function renderProducts(selectedLocation) {
+onSnapshot(collection(db,"products"),snapshot=>{
+  allProducts=[];
+  snapshot.forEach(doc=>allProducts.push({id:doc.id,...doc.data()}));
+  renderProducts();
+},error=>{
+  console.error("Products loading error:",error);
+  alert("Products loading error: "+error.message);
+});
+</script>
 
-  const productsDiv = document.getElementById("products");
-  if (!productsDiv) return;
-
-  productsDiv.innerHTML = "";
-
-  allProducts.forEach((product) => {
-
-    if (selectedLocation !== "All India") {
-      const selectedCity = selectedLocation
-        .split(",")[0].trim().toLowerCase();
-
-      const productLocation = (product.location || "")
-        .toLowerCase();
-
-      if (!productLocation.includes(selectedCity)) {
-        return;
-      }
-    }
-
-    const card = document.createElement("div");
-    card.className = "card";
-
-    const img = document.createElement("img");
-    img.src = product.imageUrl ||
-      "https://placehold.co/400x300?text=Product";
-
-    const content = document.createElement("div");
-    content.className = "card-content";
-
-    const price = document.createElement("div");
-    price.className = "price";
-    price.textContent = "₹" + product.price;
-
-    const name = document.createElement("p");
-    name.className = "name";
-    name.textContent = product.name;
-
-    const place = document.createElement("p");
-    place.className = "place";
-    place.textContent = product.category + " · " + product.location;
-
-    content.append(price, name, place);
-    card.append(img, content);
-
-    card.style.cursor = "pointer";
-
-    card.addEventListener("click", function() {
-      showDetails({
-        ...product,
-        image: product.imageUrl
-      });
-    });
-
+<script>
+function renderProducts(){
+  const productsDiv=document.getElementById("products");
+  if(!productsDiv) return;
+  productsDiv.innerHTML="";
+  const searchValue=(document.getElementById("search").value || "").toLowerCase();
+  allProducts.forEach(product=>{
+    if(!locationMatches(product.location)) return;
+    if(searchValue && !((product.name||"")+" "+(product.category||"")+" "+(product.location||"")).toLowerCase().includes(searchValue)) return;
+    const card=document.createElement("div");card.className="card";
+    const img=document.createElement("img");img.src=product.imageUrl || "https://placehold.co/400x300?text=Product";
+    const content=document.createElement("div");content.className="card-content";
+    const price=document.createElement("div");price.className="price";price.textContent="₹"+product.price;
+    const name=document.createElement("p");name.className="name";name.textContent=product.name || "";
+    const place=document.createElement("p");place.className="place";place.textContent=(product.category||"")+" · "+(product.location||"");
+    content.append(price,name,place);card.append(img,content);
+    card.onclick=()=>showDetails({...product,image:product.imageUrl});
     productsDiv.appendChild(card);
   });
+  if(!productsDiv.children.length) productsDiv.innerHTML='<p style="grid-column:1/-1;padding:20px;color:#777">No products found for this location.</p>';
 }
 
-window.renderProducts = renderProducts;
-
-onSnapshot(collection(db, "products"), (snapshot) => {
-
-  allProducts = [];
-
-  snapshot.forEach((doc) => {
-    allProducts.push(doc.data());
-  });
-
-      const selectedLocation = "All India";
-  renderProducts(selectedLocation);
-
-}, (error) => {
-  console.error("Loading error:", error);
-  alert("Products loading error: " + error.message);
-});
-
-
-</script>
-
-<div id="productDetails" style="display:none;padding:20px;">
-
-  <button onclick="closeDetails()">← Back</button>
-
-  <img id="detailImage"
-       style="width:100%;max-height:300px;object-fit:contain;">
-
-  <h2 id="detailName"></h2>
-
-  <h2 id="detailPrice"></h2>
-
-  <p id="detailCategory"></p>
-
-  <p id="detailLocation"></p>
-
-  <p id="detailDescription"></p>
-
-  <button onclick="contactSeller()">
-    Contact Seller
-  </button>
-
-</div>
-  
-
-
-
-
-<script>
-let currentSellerPhone = "";
-
-function showDetails(product) {
-  document.getElementById("products").style.display = "none";
-  document.getElementById("productDetails").style.display = "block";
-
-  currentSellerPhone = product.sellerPhone || "";
-
-  document.getElementById("detailImage").src =
-    product.image || "https://placehold.co/400x300?text=Product";
-
-  document.getElementById("detailName").innerText = product.name;
-  document.getElementById("detailPrice").innerText = "₹" + product.price;
-  document.getElementById("detailCategory").innerText = product.category;
-  document.getElementById("detailLocation").innerText = product.location;
-  document.getElementById("detailDescription").innerText = product.description;
-
-  document.getElementById("productDetails").scrollIntoView({
-    behavior: "smooth"
-  });
-}
-
-function closeDetails() {
-  document.getElementById("productDetails").style.display = "none";
-  document.getElementById("products").style.display = "grid";
-}
-
-function contactSeller() {
-  const phone = currentSellerPhone.replace(/\D/g, '');
-
-  if (phone.length !== 10) {
-    alert("Seller WhatsApp number is not available");
-    return;
-  }
-
-  if (window.AppInventor) {
-    window.AppInventor.setWebViewString(
-      "https://wa.me/91" + phone
-    );
-  } else {
-    window.location.href = "https://wa.me/91" + phone;
-  }
-}
-  
-  const CLOUDINARY_CLOUD_NAME = "e4j1yi4k";
-const CLOUDINARY_UPLOAD_PRESET = "myusedmarket";
-
-async function uploadImage(file) {
-  const formData = new FormData();
-
-  formData.append("file", file);
-  formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
-
-  const response = await fetch(
-    `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`,
-    {
-      method: "POST",
-      body: formData
-    }
-  );
-
-  const data = await response.json();
-
-  if (!response.ok) {
-    throw new Error(data.error?.message || "Image upload failed");
-  }
-
+const CLOUDINARY_CLOUD_NAME="e4j1yi4k";
+const CLOUDINARY_UPLOAD_PRESET="myusedmarket";
+async function uploadImage(file){
+  const formData=new FormData();
+  formData.append("file",file);
+  formData.append("upload_preset",CLOUDINARY_UPLOAD_PRESET);
+  const response=await fetch("https://api.cloudinary.com/v1_1/"+CLOUDINARY_CLOUD_NAME+"/image/upload",{method:"POST",body:formData});
+  const data=await response.json();
+  if(!response.ok) throw new Error(data.error?.message || "Image upload failed");
   return data.secure_url;
 }
-
-window.uploadImage = uploadImage;
+window.uploadImage=uploadImage;
 </script>
-<script>
-  
-function setCurrentLocationAddress(address) {
-  if (!address) {
-    alert("Current location not found");
-    return;
-  }
-
-  const currentAddress = address.toLowerCase();
-
-  for (const [state, cities] of Object.entries(locationData)) {
-    for (const city of cities) {
-
-      if (currentAddress.includes(city.toLowerCase())) {
-        chooseLocation(city + ", " + state);
-        alert("Location updated: " + city + ", " + state);
-        return;
-      }
-    }
-  }
-
-  alert("Your city was not found in the location list: " + address);
-}
-
-const locationData = {
- "Tamil Nadu":["Chennai","Tambaram","Chitlapakkam","Sithalapakkam","Arasankalani","Chengalpattu","Kanchipuram","Tiruvallur","Coimbatore","Madurai","Trichy","Salem","Vellore","Tirunelveli"],
- "Kerala":["Thiruvananthapuram","Kochi","Kozhikode","Thrissur","Kollam"],
- "Karnataka":["Bengaluru","Mysuru","Mangaluru","Hubballi","Belagavi"],
- "Puducherry":["Puducherry","Karaikal","Mahe","Yanam"]
-};
-
-function openLocation(){
- document.getElementById("locationModal").style.display="block";
- document.getElementById("locationSearch").value="";
- showStates();
- showRecent();
-}
-
-function closeLocation(){
- document.getElementById("locationModal").style.display="none";
-}
-
-function showStates(){
- document.getElementById("citySection").style.display="none";
- document.getElementById("stateList").style.display="block";
- const box=document.getElementById("stateList");
- box.innerHTML="";
-
- ["All India",...Object.keys(locationData)].forEach(state=>{
-  const item=document.createElement("div");
-  item.className="location-option";
-  item.textContent="📍 "+state;
-  item.onclick=()=>state==="All India"
-   ?chooseLocation("All India")
-   :showCities(state);
-  box.appendChild(item);
- });
-}
-
-function showCities(state){
- document.getElementById("stateList").style.display="none";
- document.getElementById("citySection").style.display="block";
- const box=document.getElementById("cityList");
- box.innerHTML="";
-
- locationData[state].forEach(city=>{
-  const item=document.createElement("div");
-  item.className="location-option";
-  item.textContent="📍 "+city;
-  item.onclick=()=>chooseLocation(city+", "+state);
-  box.appendChild(item);
- });
-}
-
-
-  
-function showRecent(){
- const box=document.getElementById("recentLocations");
- box.innerHTML="";
- const recent=JSON.parse(localStorage.getItem("recentLocations")||"[]");
- recent.forEach(place=>{
-  const item=document.createElement("div");
-  item.className="location-option";
-  item.textContent="🕘 "+place;
-  item.onclick=()=>chooseLocation(place);
-  box.appendChild(item);
- });
-}
-
-function searchLocation(){
-
- const value = document.getElementById("locationSearch").value.toLowerCase();
-
- const box = document.getElementById("recentLocations");
-
- box.innerHTML = "";
-
- document.getElementById("recentSection").style.display = "block";
- document.getElementById("stateList").style.display = "none";
- document.getElementById("citySection").style.display = "none";
-
- if(!value){
-  showRecent();
-  showStates();
-  return;
- }
-
- Object.entries(locationData).forEach(([state,cities])=>{
-
-  cities.forEach(city=>{
-
-   if(
-    city.toLowerCase().includes(value) ||
-    state.toLowerCase().includes(value)
-   ){
-
-    const item = document.createElement("div");
-
-    item.className = "location-option";
-
-    item.textContent = "📍 " + city + ", " + state;
-
-    item.onclick = () => chooseLocation(city + ", " + state);
-
-    box.appendChild(item);
-
-   }
-
-  });
-
- });
-
-}
-  
-function useCurrentLocation() {
-
-  if (!window.AppInventor) {
-    alert("App connection missing!");
-    return;
-  }
-
-  const address =
-    window.AppInventor.getWebViewString();
-
-  if (!address || !address.trim()) {
-    alert("Please wait. Getting GPS location...");
-    return;
-  }
-
-  setCurrentLocationAddress(address.trim());
-}
-
-</script>
-
 </body>
-  </html>
+</html>
